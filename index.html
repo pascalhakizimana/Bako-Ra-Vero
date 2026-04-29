@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bako Ra' Vero | Luxury Guest House — Mount Pleasant, Harare</title>
+    <meta name="description"
+        content="Bako Ra' Vero Guest House offers premium furnished apartments in the heart of Mount Pleasant, Harare. Quiet, elegant, and made for those who deserve more." />
+    <meta name="keywords"
+        content="guest house Harare, luxury accommodation Zimbabwe, Mount Pleasant guest house, short stay Harare, furnished apartments Zimbabwe" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --forest: #1a2e1f;
+            --forest-mid: #243628;
+            --forest-light: #2f4a34;
+            --cream: #f5f0e8;
+            --parchment: #ede6d6;
+            --warm-white: #faf8f4;
+            --gold: #b8983a;
+            --gold-light: #d4b05a;
+            --gold-pale: #e8d5a0;
+            --text-dark: #1a1a18;
+            --text-mid: #3d3d38;
+            --text-muted: #7a7a6e;
+            --radius: 2px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: ‘Jost’, sans-serif;
+            background: var(--warm-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: ‘Cormorant Garamond’, serif;
+            font-weight: 400;
+            line-height: 1.15;
+        }
+
+        /* ─── UTILITY ─────────────────────────────────── */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .gold-line {
+            display: block;
+            width: 48px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 1.5rem;
+        }
+
+        .gold-line.left {
+            margin-left: 0;
+        }
+
+        .tag {
+            display: inline-block;
+            font-family: ‘Jost’, sans-serif;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: ‘Jost’, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 1rem 2.4rem;
+            border: 1px solid;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            border-radius: var(--radius);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #fff;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+
+        .btn-outline-cream {
+            background: transparent;
+            border-color: rgba(255, 255, 255, 0.5);
+            color: #fff;
+        }
+
+        .btn-outline-cream:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        .btn-outline-gold {
+            background: transparent;
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: #fff;
+        }
+
+        .btn-forest {
+            background: var(--forest);
+            border-color: var(--forest);
+            color: #fff;
+        }
+
+        .btn-forest:hover {
+            background: var(--forest-light);
+        }
+
+        /* ─── SCROLL ANIMATION ────────────────────────── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* ─── NAV ─────────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(26, 46, 31, 0.97);
+            backdrop-filter: blur(12px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .nav-logo-primary {
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: #fff;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-logo-sub {
+            font-family: ‘Jost’, sans-serif;
+            font-size: 0.55rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold-pale);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.68rem;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-pale);
+        }
+
+        .nav-cta {
+            padding: 0.7rem 1.6rem !important;
+            font-size: 0.65rem !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 1px;
+            background: #fff;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--forest);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 2rem;
+            color: var(--cream);
+            letter-spacing: 0.05em;
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: ‘Cormorant Garamond’, serif;
+        }
+
+        /* ─── HERO ────────────────────────────────────── */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(160deg, rgba(26, 46, 31, 0.85) 0%, rgba(26, 46, 31, 0.65) 55%, rgba(26, 46, 31, 0.85) 100%),
+                url('ckichen.webp') center/cover no-repeat;
+        }
+
+        .hero-bg::after {
+            content: ‘’;
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, var(--forest) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            padding: 12rem 2rem 8rem;
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.3s forwards;
+        }
+
+        .hero-eyebrow-line {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero-eyebrow-text {
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold-pale);
+        }
+
+        .hero-h1 {
+            font-size: clamp(3.2rem, 7vw, 5.8rem);
+            font-weight: 300;
+            color: #fff;
+            line-height: 1.08;
+            margin-bottom: 1.6rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.55s forwards;
+        }
+
+        .hero-h1 em {
+            font-style: italic;
+            color: var(--gold-pale);
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.75;
+            max-width: 520px;
+            margin-bottom: 2.8rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.75s forwards;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.95s forwards;
+        }
+
+        .hero-rating {
+            position: absolute;
+            bottom: 3.5rem;
+            right: 3rem;
+            z-index: 2;
+            text-align: right;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.2s forwards;
+        }
+
+        .hero-rating-num {
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 3rem;
+            color: var(--gold-pale);
+            line-height: 1;
+        }
+
+        .hero-rating-stars {
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+        }
+
+        .hero-rating-label {
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 0.3rem;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.5s forwards;
+        }
+
+        .hero-scroll span {
+            font-size: 0.58rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 48px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease infinite;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ─── INTRO STRIP ─────────────────────────────── */
+        #intro-strip {
+            background: var(--forest);
+            padding: 2.5rem 0;
+        }
+
+        .intro-strip-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .intro-strip-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .intro-strip-icon {
+            font-size: 1.2rem;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .intro-strip-text strong {
+            display: block;
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 1rem;
+            color: var(--cream);
+        }
+
+        .intro-strip-text span {
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .strip-divider {
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
+        }
+
+        /* ─── ABOUT PREVIEW ───────────────────────────── */
+        #about-preview {
+            padding: 8rem 0;
+            background: var(--warm-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+            height: 540px;
+        }
+
+        .about-img-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 80%;
+            height: 82%;
+            background: url(‘https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80’) center/cover;
+            border-radius: var(--radius);
+            box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .about-img-secondary {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 55%;
+            height: 50%;
+            background: url(‘https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80’) center/cover;
+            border-radius: var(--radius);
+            border: 6px solid var(--warm-white);
+            box-shadow: 10px 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-badge {
+            position: absolute;
+            top: 48%;
+            left: 70%;
+            background: var(--forest);
+            color: var(--cream);
+            padding: 1.2rem 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            z-index: 2;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-badge-num {
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 2.2rem;
+            color: var(--gold-pale);
+            line-height: 1;
+        }
+
+        .about-badge-label {
+            font-size: 0.58rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .about-text h2 {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 300;
+            color: var(--forest);
+            margin-bottom: 1.8rem;
+            line-height: 1.2;
+        }
+
+        .about-text h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .about-text p {
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.9;
+            margin-bottom: 1.2rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin: 2rem 0;
+        }
+
+        .about-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.82rem;
+            color: var(--text-mid);
+        }
+
+        .about-feature-item::before {
+            content: ‘’;
+            display: block;
+            width: 20px;
+            height: 1px;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* ─── ROOMS ───────────────────────────────────── */
+        #rooms {
+            padding: 8rem 0;
+            background: var(--cream);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 300;
+            color: var(--forest);
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .section-header p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .room-card {
+            background: var(--warm-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+        }
+
+        .room-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .room-card.featured {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: 55% 45%;
+        }
+
+        .room-img {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .room-card.featured .room-img {
+            height: 100%;
+            min-height: 380px;
+        }
+
+        .room-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .room-card:hover .room-img img {
+            transform: scale(1.04);
+        }
+
+        .room-label {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.2rem;
+            background: var(--forest);
+            color: var(--gold-pale);
+            font-size: 0.58rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0.4rem 0.9rem;
+            border-radius: var(--radius);
+        }
+
+        .room-body {
+            padding: 2rem 2rem 2.2rem;
+        }
+
+        .room-body .tag {
+            margin-bottom: 0.5rem;
+        }
+
+        .room-body h3 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--forest);
+            margin-bottom: 0.8rem;
+        }
+
+        .room-body p {
+            font-size: 0.88rem;
+            line-height: 1.8;
+            color: var(--text-mid);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .room-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .amenity-pill {
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.35rem 0.8rem;
+            border: 1px solid var(--parchment);
+            color: var(--text-muted);
+            border-radius: 100px;
+        }
+
+        .room-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--parchment);
+        }
+
+        .room-guests {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+        }
+
+        .room-guests strong {
+            display: block;
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 1rem;
+            color: var(--forest);
+            font-weight: 400;
+        }
+
+        /* ─── BOOKING ─────────────────────────────────── */
+        #booking {
+            padding: 8rem 0;
+            background: var(--forest);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #booking::before {
+            content: ‘’;
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(184, 152, 58, 0.08) 0%, transparent 70%);
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .booking-header h2 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            color: var(--cream);
+            font-weight: 300;
+            margin-bottom: 0.8rem;
+        }
+
+        .booking-header h2 em {
+            font-style: italic;
+            color: var(--gold-pale);
+        }
+
+        .booking-header p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.45);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        .booking-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            padding: 3rem;
+            backdrop-filter: blur(8px);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .booking-field label {
+            display: block;
+            font-size: 0.6rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold-pale);
+            margin-bottom: 0.6rem;
+        }
+
+        .booking-field select,
+        .booking-field input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius);
+            color: var(--cream);
+            font-family: ‘Jost’, sans-serif;
+            font-size: 0.88rem;
+            font-weight: 300;
+            padding: 0.85rem 1rem;
+            outline: none;
+            transition: border-color 0.25s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .booking-field select option {
+            background: var(--forest-mid);
+        }
+
+        .booking-field select:focus,
+        .booking-field input:focus {
+            border-color: var(--gold);
+        }
+
+        .booking-field input[type=“date”]::-webkit-calendar-picker-indicator {
+            filter: invert(1) opacity(0.4);
+            cursor: pointer;
+        }
+
+        .booking-submit {
+            text-align: center;
+        }
+
+        .booking-submit .btn {
+            font-size: 0.72rem;
+            padding: 1.1rem 3.5rem;
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .booking-submit .btn:hover {
+            background: var(--gold-light);
+        }
+
+        .booking-fallback {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .booking-fallback p {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .fallback-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .fallback-btns a {
+            font-size: 0.65rem;
+            padding: 0.7rem 1.6rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: rgba(255, 255, 255, 0.6);
+            transition: all 0.3s;
+        }
+
+        .fallback-btns a:hover {
+            border-color: var(--gold);
+            color: var(--gold-pale);
+        }
+
+        /* ─── EXPERIENCE ──────────────────────────────── */
+        #experience {
+            padding: 8rem 0;
+            background: var(--warm-white);
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .experience-text h2 {
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 300;
+            color: var(--forest);
+            margin-bottom: 1.8rem;
+            line-height: 1.2;
+        }
+
+        .experience-text h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .experience-text p {
+            font-size: 0.92rem;
+            color: var(--text-mid);
+            line-height: 1.9;
+            font-weight: 300;
+            margin-bottom: 1.2rem;
+        }
+
+        .experience-list {
+            list-style: none;
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .experience-list li {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .exp-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            color: var(--gold);
+            border: 1px solid var(--parchment);
+        }
+
+        .exp-text strong {
+            display: block;
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 1.05rem;
+            color: var(--forest);
+            margin-bottom: 0.2rem;
+        }
+
+        .exp-text span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .experience-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .exp-img {
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .exp-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .exp-img:nth-child(1) {
+            height: 220px;
+        }
+
+        .exp-img:nth-child(2) {
+            height: 220px;
+            margin-top: 2.5rem;
+        }
+
+        .exp-img:nth-child(3) {
+            height: 220px;
+            grid-column: span 2;
+        }
+
+        /* ─── REVIEWS ─────────────────────────────────── */
+        #reviews {
+            padding: 8rem 0;
+            background: var(--cream);
+            overflow: hidden;
+        }
+
+        .reviews-stars-big {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .stars-num {
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 4rem;
+            color: var(--forest);
+            line-height: 1;
+        }
+
+
+        .stars-row {
+            color: var(--gold);
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .stars-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-top: 0.2rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--warm-white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            position: relative;
+            border: 1px solid var(--parchment);
+            transition: box-shadow 0.35s;
+        }
+
+        .review-card:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .review-quote {
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.3;
+            line-height: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-size: 0.92rem;
+            line-height: 1.8;
+            color: var(--text-mid);
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--parchment);
+        }
+
+        .review-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--parchment);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 1rem;
+            color: var(--forest);
+            flex-shrink: 0;
+        }
+
+        .review-name {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--forest);
+        }
+
+        .review-meta {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 0.7rem;
+        }
+
+        /* ─── LOCATION ────────────────────────────────── */
+        #location {
+            padding: 8rem 0;
+            background: var(--warm-white);
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .location-text h2 {
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 300;
+            color: var(--forest);
+            margin-bottom: 1.5rem;
+        }
+
+        .location-text h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .location-text p {
+            font-size: 0.92rem;
+            color: var(--text-mid);
+            line-height: 1.9;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .location-address {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            background: var(--cream);
+            padding: 1.2rem 1.5rem;
+            border-radius: var(--radius);
+            border-left: 3px solid var(--gold);
+            margin-top: 2rem;
+        }
+
+        .location-address-icon {
+            color: var(--gold);
+            font-size: 1rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .location-address-text {
+            font-size: 0.88rem;
+            color: var(--text-mid);
+            line-height: 1.6;
+        }
+
+        .location-address-text strong {
+            color: var(--forest);
+        }
+
+        .nearby-list {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .nearby-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-mid);
+        }
+
+        .nearby-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .location-map-embed {
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 450px;
+            background: var(--parchment);
+            position: relative;
+            box-shadow: 0 16px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .location-map-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(15%) contrast(1.05);
+        }
+
+        .map-overlay-pin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            background: var(--forest);
+            color: var(--gold-pale);
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            white-space: nowrap;
+        }
+
+        /* ─── CONTACT ─────────────────────────────────── */
+        #contact {
+            padding: 8rem 0;
+            background: var(--forest);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #contact::before {
+            content: ‘’;
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(184, 152, 58, 0.06) 0%, transparent 70%);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .contact-text h2 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 300;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-text h2 em {
+            font-style: italic;
+            color: var(--gold-pale);
+        }
+
+        .contact-text p {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.9;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .contact-method-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            color: var(--gold-pale);
+        }
+
+        .contact-method-info strong {
+            display: block;
+            font-size: 0.62rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-method-info a,
+        .contact-method-info span {
+            font-size: 0.95rem;
+            color: var(--cream);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .contact-method-info a:hover {
+            color: var(--gold-pale);
+        }
+
+        .whatsapp-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 1rem 2rem;
+            border-radius: var(--radius);
+            transition: background 0.3s;
+            font-family: ‘Jost’, sans-serif;
+        }
+
+        .whatsapp-cta:hover {
+            background: #1ebe5d;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            padding: 2.5rem;
+        }
+
+        .contact-form h3 {
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 1.6rem;
+            color: var(--cream);
+            margin-bottom: 1.8rem;
+            font-weight: 400;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius);
+            color: var(--cream);
+            font-family: ‘Jost’, sans-serif;
+            font-size: 0.88rem;
+            font-weight: 300;
+            padding: 0.85rem 1rem;
+            outline: none;
+            transition: border-color 0.25s;
+            resize: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-group select option {
+            background: var(--forest-mid);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ─── STICKY BOOKING BTN ──────────────────────── */
+        .sticky-book {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s ease;
+            transform: translateY(12px);
+        }
+
+        .sticky-book.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .sticky-book a {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--forest);
+            color: var(--gold-pale);
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.9rem 1.6rem;
+            border-radius: 50px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(184, 152, 58, 0.3);
+            font-family: ‘Jost’, sans-serif;
+            transition: all 0.3s;
+        }
+
+        .sticky-book a:hover {
+            background: var(--gold);
+            color: #fff;
+            border-color: var(--gold);
+        }
+
+        /* ─── FOOTER ──────────────────────────────────── */
+        footer {
+            background: #111a13;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-family: ‘Cormorant Garamond’, serif;
+            font-size: 1.6rem;
+            color: var(--cream);
+            font-weight: 400;
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-brand-sub {
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.35);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .footer-col h4 {
+            font-family: ‘Jost’, sans-serif;
+            font-size: 0.62rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold-pale);
+            font-weight: 400;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .footer-col ul a {
+            text-decoration: none;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.35);
+            transition: color 0.25s;
+            font-weight: 300;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--gold-pale);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.2);
+            font-weight: 300;
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+        }
+
+        /* ─── RESPONSIVE ──────────────────────────────── */
+        @media (max-width: 1024px) {
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .room-card.featured {
+                grid-column: span 1;
+                grid-template-columns: 1fr;
+            }
+
+            .room-card.featured .room-img {
+                height: 280px;
+            }
+
+            .booking-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .about-grid,
+            .experience-grid,
+            .location-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-images {
+                height: 380px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-visual {
+                display: none;
+            }
+
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-rating {
+                display: none;
+            }
+
+            .intro-strip-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .strip-divider {
+                display: none;
+            }
+
+            .hero-content {
+                padding: 10rem 1.5rem 6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+
+            #about-preview,
+            #rooms,
+            #experience,
+            #reviews,
+            #location,
+            #contact {
+                padding: 5rem 0;
+            }
+
+            #booking {
+                padding: 5rem 0;
+            }
+
+            .booking-card {
+                padding: 2rem 1.25rem;
+            }
+
+            .contact-form {
+                padding: 2rem 1.25rem;
+            }
+        }
+
+        /* ─── NOTIFICATION ────────────────────────────── */
+        .notification {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 2000;
+            background: var(--forest);
+            border: 1px solid rgba(184, 152, 58, 0.3);
+            color: var(--cream);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MOBILE MENU -->
+
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-close" onclick="closeMobileMenu()">✕</button>
+        <a href="#about-preview" onclick="closeMobileMenu()">About</a>
+        <a href="#rooms" onclick="closeMobileMenu()">Rooms</a>
+        <a href="#booking" onclick="closeMobileMenu()">Book</a>
+        <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+        <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <nav id="mainNav">
+        <div class="container nav-inner">
+            <a href="#" class="nav-logo">
+                <span class="nav-logo-primary">Bako Ra' Vero</span>
+                <span class="nav-logo-sub">Guest House · Harare</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about-preview">About</a></li>
+                <li><a href="#rooms">Rooms</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#booking" class="btn btn-gold nav-cta">Book Now</a></li>
+            </ul>
+            <div class="hamburger" onclick="openMobileMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <div class="hero-eyebrow-line"></div>
+                    <span class="hero-eyebrow-text">Mount Pleasant · Harare, Zimbabwe</span>
+                </div>
+                <h1 class="hero-h1">Where Stillness<br>Becomes <em>Luxury.</em></h1>
+                <p class="hero-sub">
+                    Bako Ra' Vero is a curated retreat in the heart of Harare's most serene neighbourhood — offering
+                    fully furnished apartments where every detail speaks of comfort, privacy, and care.
+                </p>
+                <div class="hero-btns">
+                    <a href="#booking" class="btn btn-gold">Book Your Stay</a>
+                    <a href="#rooms" class="btn btn-outline-cream">Explore Rooms</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-rating">
+            <div class="hero-rating-num">4.4</div>
+            <div class="hero-rating-stars">★★★★½</div>
+            <div class="hero-rating-label">Guest Rating</div>
+        </div>
+        <div class="hero-scroll">
+            <span>Discover</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- INTRO STRIP -->
+
+    <div id="intro-strip">
+        <div class="container">
+            <div class="intro-strip-inner">
+                <div class="intro-strip-item">
+                    <div class="intro-strip-icon">✦</div>
+                    <div class="intro-strip-text">
+                        <strong>Fully Furnished</strong>
+                        <span>Move-in ready comfort</span>
+                    </div>
+                </div>
+                <div class="strip-divider"></div>
+                <div class="intro-strip-item">
+                    <div class="intro-strip-icon">✦</div>
+                    <div class="intro-strip-text">
+                        <strong>4 Curated Apartments</strong>
+                        <span>From solo to family stays</span>
+                    </div>
+                </div>
+                <div class="strip-divider"></div>
+                <div class="intro-strip-item">
+                    <div class="intro-strip-icon">✦</div>
+                    <div class="intro-strip-text">
+                        <strong>Short & Long Stays</strong>
+                        <span>Flexible on your terms</span>
+                    </div>
+                </div>
+                <div class="strip-divider"></div>
+                <div class="intro-strip-item">
+                    <div class="intro-strip-icon">✦</div>
+                    <div class="intro-strip-text">
+                        <strong>Quiet Neighbourhood</strong>
+                        <span>Privacy in the city</span>
+                    </div>
+                </div>
+                <div class="strip-divider"></div>
+                <div class="intro-strip-item">
+                    <div class="intro-strip-icon">✦</div>
+                    <div class="intro-strip-text">
+                        <strong>4.4 / 5 Rated</strong>
+                        <span>Verified guest reviews</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+
+    <section id="about-preview">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images reveal">
+                    <div class="about-img-main"></div>
+                    <div class="about-img-secondary"></div>
+                    <div class="about-badge">
+                        <div class="about-badge-num">4+</div>
+                        <div class="about-badge-label">Apartment Styles</div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="tag">Our Story</span>
+                    <span class="gold-line left"></span>
+                    <h2 class="reveal">A Home That <em>Honours</em><br>Your Presence.</h2>
+                    <p class="reveal reveal-delay-1">
+                        Bako Ra' Vero — meaning "your own place" — was created for travellers who expect more than just
+                        a room. We believe that where you sleep shapes how you feel, and so we've built every apartment
+                        to reflect genuine care for those who stay with us.
+                    </p>
+                    <p class="reveal reveal-delay-2">
+                        Nestled on Pendennis Road in the verdant Mount Pleasant suburb, our guest house occupies one of
+                        Harare's most peaceful corners — close enough to the city's rhythm, yet beautifully removed from
+                        its noise.
+                    </p>
+                    <div class="about-features reveal reveal-delay-3">
+                        <div class="about-feature-item">High-Speed Wi-Fi</div>
+                        <div class="about-feature-item">Fully Equipped Kitchen</div>
+                        <div class="about-feature-item">Private Parking</div>
+                        <div class="about-feature-item">24hr Security</div>
+                        <div class="about-feature-item">Linen & Towels</div>
+                        <div class="about-feature-item">Air Conditioning</div>
+                        <div class="about-feature-item">Smart TV</div>
+                        <div class="about-feature-item">Quiet Environment</div>
+                    </div>
+                    <a href="#rooms" class="btn btn-forest reveal reveal-delay-4">Explore Our Apartments</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROOMS -->
+
+    <section id="rooms">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Accommodations</span>
+                <span class="gold-line"></span>
+                <h2>Our <em>Apartments</em></h2>
+                <p>Four distinct spaces, each designed to make you feel genuinely at home — whatever your journey
+                    brings.</p>
+            </div>
+
+            ```
+            <div class="rooms-grid">
+
+                <!-- 3-BED FEATURED -->
+                <div class="room-card featured reveal">
+                    <div class="room-img">
+                        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=900&q=80"
+                            alt="Three Bedroom Family Apartment" />
+                        <span class="room-label">Most Spacious</span>
+                    </div>
+                    <div class="room-body">
+                        <span class="tag">Families &amp; Groups</span>
+                        <h3>The Grand Suite<br>Three-Bedroom Apartment</h3>
+                        <p>
+                            Our signature apartment is a sanctuary of space — three generous bedrooms, a fully appointed
+                            kitchen, and a warm living room that invites everyone to gather. Ideal for families,
+                            extended stays, or small groups who refuse to compromise on comfort. Every room is furnished
+                            with care, every corner designed for ease.
+                        </p>
+                        <div class="room-amenities">
+                            <span class="amenity-pill">3 Bedrooms</span>
+                            <span class="amenity-pill">Full Kitchen</span>
+                            <span class="amenity-pill">Living Room</span>
+                            <span class="amenity-pill">Wi-Fi</span>
+                            <span class="amenity-pill">Smart TV</span>
+                            <span class="amenity-pill">Parking</span>
+                            <span class="amenity-pill">A/C</span>
+                            <span class="amenity-pill">Linen Included</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="room-guests">
+                                <strong>Up to 6 Guests</strong>
+                                Families · Groups · Extended Stays
+                            </div>
+                            <a href="#booking" class="btn btn-forest">Book This Room</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1-BED A -->
+                <div class="room-card reveal reveal-delay-1">
+                    <div class="room-img">
+                        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=700&q=80"
+                            alt="One Bedroom Apartment for Couples" />
+                        <span class="room-label">Most Romantic</span>
+                    </div>
+                    <div class="room-body">
+                        <span class="tag">Couples &amp; Solo Guests</span>
+                        <h3>The Retreat<br>One-Bedroom Suite</h3>
+                        <p>
+                            Intimate, warm, and impeccably appointed. This one-bedroom suite wraps you in quiet luxury —
+                            a private bedroom, a well-equipped kitchen, and a restful lounge where the day unwinds
+                            gently. Perfect for couples seeking togetherness without distraction, or solo travellers who
+                            appreciate a space truly their own.
+                        </p>
+                        <div class="room-amenities">
+                            <span class="amenity-pill">1 Bedroom</span>
+                            <span class="amenity-pill">Kitchen</span>
+                            <span class="amenity-pill">Wi-Fi</span>
+                            <span class="amenity-pill">Smart TV</span>
+                            <span class="amenity-pill">Parking</span>
+                            <span class="amenity-pill">A/C</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="room-guests">
+                                <strong>Up to 2 Guests</strong>
+                                Couples · Solo Professionals
+                            </div>
+                            <a href="#booking" class="btn btn-outline-gold">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1-BED B -->
+                <div class="room-card reveal reveal-delay-2">
+                    <div class="room-img">
+                        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=700&q=80"
+                            alt="Second One Bedroom Apartment" />
+                        <span class="room-label">Light &amp; Airy</span>
+                    </div>
+                    <div class="room-body">
+                        <span class="tag">Couples &amp; Solo Guests</span>
+                        <h3>The Haven<br>One-Bedroom Suite</h3>
+                        <p>
+                            Our second one-bedroom suite carries the same warmth and attention to detail — with a
+                            slightly different character that some guests prefer. Light-filled and serene, it's a
+                            calming cocoon for those who travel for rest as much as adventure. Two guests have never had
+                            so much space to simply breathe.
+                        </p>
+                        <div class="room-amenities">
+                            <span class="amenity-pill">1 Bedroom</span>
+                            <span class="amenity-pill">Kitchen</span>
+                            <span class="amenity-pill">Wi-Fi</span>
+                            <span class="amenity-pill">Smart TV</span>
+                            <span class="amenity-pill">Parking</span>
+                            <span class="amenity-pill">A/C</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="room-guests">
+                                <strong>Up to 2 Guests</strong>
+                                Couples · Business Travellers
+                            </div>
+                            <a href="#booking" class="btn btn-outline-gold">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2-BED -->
+                <div class="room-card reveal reveal-delay-1" style="grid-column: span 2;">
+                    <div style="display:grid;grid-template-columns:50% 50%;">
+                        <div class="room-img" style="height:100%;min-height:280px;">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80"
+                                alt="Two Bedroom Apartment for Small Families" />
+                            <span class="room-label">Best Value</span>
+                        </div>
+                        <div class="room-body">
+                            <span class="tag">Small Families &amp; Friends</span>
+                            <h3>The Sanctuary<br>Two-Bedroom Apartment</h3>
+                            <p>
+                                The two-bedroom apartment strikes the perfect balance — generous without being
+                                overwhelming, private without being remote. Two comfortable bedrooms, a fully equipped
+                                kitchen, and a living space that feels like a natural gathering place. Ideal for small
+                                families, visiting friends, or business colleagues who value both privacy and shared
+                                comfort.
+                            </p>
+                            <div class="room-amenities">
+                                <span class="amenity-pill">2 Bedrooms</span>
+                                <span class="amenity-pill">Full Kitchen</span>
+                                <span class="amenity-pill">Living Room</span>
+                                <span class="amenity-pill">Wi-Fi</span>
+                                <span class="amenity-pill">Smart TV</span>
+                                <span class="amenity-pill">Parking</span>
+                                <span class="amenity-pill">A/C</span>
+                                <span class="amenity-pill">Linen Included</span>
+                            </div>
+                            <div class="room-footer">
+                                <div class="room-guests">
+                                    <strong>Up to 4 Guests</strong>
+                                    Small Families · Friends · Colleagues
+                                </div>
+                                <a href="#booking" class="btn btn-forest">Book This Room</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            ```
+
+        </div>
+    </section>
+
+    <!-- BOOKING -->
+
+    <section id="booking">
+        <div class="container">
+            <div class="booking-header reveal">
+                <span class="tag">Reservations</span>
+                <span class="gold-line"></span>
+                <h2>Check <em>Availability</em></h2>
+                <p>Select your apartment, choose your dates, and begin your stay at Bako Ra' Vero.</p>
+            </div>
+
+            ```
+            <div class="booking-card reveal reveal-delay-1">
+                <div class="booking-grid">
+                    <div class="booking-field">
+                        <label>Select Apartment</label>
+                        <select id="bookingRoom">
+                            <option value="">Choose a room...</option>
+                            <option value="grand">The Grand Suite — 3 Bedroom</option>
+                            <option value="retreat">The Retreat — 1 Bedroom (A)</option>
+                            <option value="haven">The Haven — 1 Bedroom (B)</option>
+                            <option value="sanctuary">The Sanctuary — 2 Bedroom</option>
+                        </select>
+                    </div>
+                    <div class="booking-field">
+                        <label>Check-In Date</label>
+                        <input type="date" id="checkIn" />
+                    </div>
+                    <div class="booking-field">
+                        <label>Check-Out Date</label>
+                        <input type="date" id="checkOut" />
+                    </div>
+                    <div class="booking-field">
+                        <label>Guests</label>
+                        <select id="guestCount">
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6">6 Guests</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="booking-submit">
+                    <button class="btn btn-gold" onclick="handleBooking()">Check Availability &amp; Reserve</button>
+                </div>
+
+                <div class="booking-fallback">
+                    <p>Also available on your preferred platform</p>
+                    <div class="fallback-btns">
+                        <a href="https://www.booking.com" target="_blank">Booking.com</a>
+                        <a href="https://www.airbnb.com" target="_blank">Airbnb</a>
+                        <a href="https://wa.me/263785450410?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20a%20stay%20at%20Bako%20Ra%27%20Vero%20Guest%20House."
+                            target="_blank">WhatsApp Enquiry</a>
+                    </div>
+                </div>
+            </div>
+            ```
+
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+
+    <section id="experience">
+        <div class="container">
+            <div class="experience-grid">
+                <div class="experience-text">
+                    <span class="tag">The Experience</span>
+                    <span class="gold-line left"></span>
+                    <h2 class="reveal">Every Detail <em>Thought</em><br>Through for You.</h2>
+                    <p class="reveal reveal-delay-1">
+                        From the moment you arrive, Bako Ra' Vero wraps you in quiet attentiveness. There are no
+                        impersonal check-in desks, no corridors of identical doors. Just a warm welcome, a key to a
+                        space made ready with intention, and days that unfold entirely on your terms.
+                    </p>
+                    <p class="reveal reveal-delay-2">
+                        We understand that every guest is different — so whether you're here for two nights or two
+                        months, the experience is calibrated to feel exactly right.
+                    </p>
+                    <ul class="experience-list">
+                        <li class="reveal reveal-delay-1">
+                            <div class="exp-icon">🏡</div>
+                            <div class="exp-text">
+                                <strong>Home-Like Comfort</strong>
+                                <span>Fully furnished kitchens, lounges, and bedrooms — ready the moment you walk
+                                    in.</span>
+                            </div>
+                        </li>
+                        <li class="reveal reveal-delay-2">
+                            <div class="exp-icon">🔇</div>
+                            <div class="exp-text">
+                                <strong>Unmatched Quiet</strong>
+                                <span>Set in one of Harare's most tranquil streets — your peace is protected.</span>
+                            </div>
+                        </li>
+                        <li class="reveal reveal-delay-3">
+                            <div class="exp-icon">🔐</div>
+                            <div class="exp-text">
+                                <strong>Safe &amp; Secure</strong>
+                                <span>24-hour security, private parking, and a gated compound for your complete
+                                    reassurance.</span>
+                            </div>
+                        </li>
+                        <li class="reveal reveal-delay-4">
+                            <div class="exp-icon">📡</div>
+                            <div class="exp-text">
+                                <strong>Seamlessly Connected</strong>
+                                <span>High-speed internet keeps you productive or entertained, without effort.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="experience-visual reveal reveal-delay-2">
+                    <div class="exp-img">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80"
+                            alt="Elegant Living Room" />
+                    </div>
+                    <div class="exp-img">
+                        <img src="https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=500&q=80"
+                            alt="Modern Kitchen" />
+                    </div>
+                    <div class="exp-img">
+                        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=900&q=80"
+                            alt="Comfortable Bedroom" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+
+    <section id="reviews">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Guest Voices</span>
+                <span class="gold-line"></span>
+                <h2>What Our Guests <em>Say</em></h2>
+            </div>
+
+            ```
+            <div style="display:flex;align-items:center;gap:2.5rem;margin-bottom:3.5rem;" class="reveal">
+                <div class="stars-num">4.4</div>
+                <div class="stars-detail">
+                    <div class="stars-row">★★★★½</div>
+                    <div class="stars-label">Average Guest Rating · Verified Stays</div>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card reveal">
+                    <div class="review-quote">"</div>
+                    <p class="review-text">We stayed for ten days as a family and it felt like we never left home —
+                        except everything was cleaner and quieter. The kitchen was well-stocked, the beds were genuinely
+                        comfortable, and the neighbourhood made the children feel safe to play. We will absolutely
+                        return.</p>
+                    <div class="review-author">
+                        <div class="review-avatar">TM</div>
+                        <div>
+                            <div class="review-name">Tendai M.</div>
+                            <div class="review-meta">Family of 4 · 3-Bedroom · March 2025</div>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card reveal reveal-delay-1">
+                    <div class="review-quote">"</div>
+                    <p class="review-text">I travel to Harare for work regularly and I've finally found a place I want
+                        to keep coming back to. The one-bedroom suite has everything I need — fast Wi-Fi, a proper
+                        workspace, and a bed that actually helps me sleep. The location is perfect: close enough to the
+                        city, far enough from the chaos.</p>
+                    <div class="review-author">
+                        <div class="review-avatar">KN</div>
+                        <div>
+                            <div class="review-name">Kagiso N.</div>
+                            <div class="review-meta">Solo Business Travel · 1-Bedroom · January 2025</div>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card reveal reveal-delay-2">
+                    <div class="review-quote">"</div>
+                    <p class="review-text">My partner and I celebrated our anniversary here and it was absolutely
+                        wonderful. The apartment was spotlessly clean, beautifully furnished, and the WhatsApp
+                        communication with the host was fast and friendly. We felt looked after without being intruded
+                        upon. A rare and lovely balance.</p>
+                    <div class="review-author">
+                        <div class="review-avatar">AS</div>
+                        <div>
+                            <div class="review-name">Amara &amp; Sipho</div>
+                            <div class="review-meta">Couple · 1-Bedroom · February 2025</div>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            ```
+
+        </div>
+    </section>
+
+    <!-- LOCATION -->
+
+    <section id="location">
+        <div class="container">
+            <div class="location-grid">
+                <div class="location-text">
+                    <span class="tag">Where We Are</span>
+                    <span class="gold-line left"></span>
+                    <h2 class="reveal">A Serene Address<br>in <em>Mount Pleasant</em></h2>
+                    <p class="reveal reveal-delay-1">
+                        Mount Pleasant is Harare's most coveted residential neighbourhood — known for its wide,
+                        tree-lined streets, green surroundings, and a tranquility rarely found in a capital city. Bako
+                        Ra' Vero sits at its quiet heart.
+                    </p>
+                    <p class="reveal reveal-delay-2">
+                        You are minutes from the University of Zimbabwe, the Avenues shopping precinct, and key business
+                        districts — yet the moment you return to Pendennis Road, the city feels wonderfully far away.
+                    </p>
+
+                    ```
+                    <div class="location-address reveal reveal-delay-2">
+                        <div class="location-address-icon">📍</div>
+                        <div class="location-address-text">
+                            <strong>Bako Ra' Vero Guest House</strong><br>
+                            38 Pendennis Road, Mount Pleasant<br>
+                            Harare, Zimbabwe
+                        </div>
+                    </div>
+
+                    <div class="nearby-list reveal reveal-delay-3">
+                        <div class="nearby-item">
+                            <div class="nearby-dot"></div> University of Zimbabwe — 5 min drive
+                        </div>
+                        <div class="nearby-item">
+                            <div class="nearby-dot"></div> Borrowdale Village — 8 min drive
+                        </div>
+                        <div class="nearby-item">
+                            <div class="nearby-dot"></div> Avenues Clinic — 10 min drive
+                        </div>
+                        <div class="nearby-item">
+                            <div class="nearby-dot"></div> Harare CBD — 12 min drive
+                        </div>
+                        <div class="nearby-item">
+                            <div class="nearby-dot"></div> Robert Gabriel Mugabe Int'l Airport — 35 min
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-map-embed reveal reveal-delay-2">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.5!2d31.0580!3d-17.7720!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPendennis+Rd%2C+Mount+Pleasant%2C+Harare!5e0!3m2!1sen!2szw!4v1680000000000!5m2!1sen!2szw"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Bako Ra Vero Location Map">
+                    </iframe>
+                </div>
+            </div>
+            ```
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-text">
+                    <span class="tag">Get In Touch</span>
+                    <span class="gold-line left" style="background:var(--gold-pale);opacity:0.5;"></span>
+                    <h2 class="reveal">We're <em>Here</em><br>For You.</h2>
+                    <p class="reveal reveal-delay-1">
+                        Whether you'd like to make a reservation, ask about availability, or simply learn more — our
+                        doors (and WhatsApp) are always open. We respond quickly, warmly, and without formality.
+                    </p>
+
+                    ```
+                    <div class="contact-methods reveal reveal-delay-2">
+                        <div class="contact-method">
+                            <div class="contact-method-icon">📞</div>
+                            <div class="contact-method-info">
+                                <strong>Call or WhatsApp</strong>
+                                <a href="tel:+263785450410">+263 78 545 0410</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-method-icon">📍</div>
+                            <div class="contact-method-info">
+                                <strong>Our Address</strong>
+                                <span>38 Pendennis Rd, Mount Pleasant, Harare</span>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-method-icon">⏰</div>
+                            <div class="contact-method-info">
+                                <strong>Response Time</strong>
+                                <span>Typically within 1 hour via WhatsApp</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="whatsapp-cta reveal reveal-delay-3"
+                        href="https://wa.me/263785450410?text=Hello%21%20I%27d%20like%20to%20enquire%20about%20availability%20at%20Bako%20Ra%27%20Vero%20Guest%20House.%20Could%20you%20please%20help%3F"
+                        target="_blank">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                            <path
+                                d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.523 5.847L.057 23.882l6.196-1.453A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.893 9.893 0 01-5.044-1.379l-.362-.214-3.735.876.915-3.642-.235-.374A9.878 9.878 0 012.106 12C2.106 6.58 6.58 2.106 12 2.106 17.42 2.106 21.894 6.58 21.894 12c0 5.42-4.474 9.894-9.894 9.894z" />
+                        </svg>
+                        Chat on WhatsApp
+                    </a>
+                </div>
+
+                <div class="contact-form reveal reveal-delay-2">
+                    <h3>Send an Enquiry</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" placeholder="Your name" />
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" placeholder="Your surname" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="email@example.com" />
+                    </div>
+                    <div class="form-group">
+                        <label>Apartment Interest</label>
+                        <select>
+                            <option value="">Select apartment...</option>
+                            <option>The Grand Suite (3 Bedroom)</option>
+                            <option>The Retreat (1 Bedroom A)</option>
+                            <option>The Haven (1 Bedroom B)</option>
+                            <option>The Sanctuary (2 Bedroom)</option>
+                            <option>Not sure yet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Message</label>
+                        <textarea rows="4"
+                            placeholder="Tell us about your stay — dates, guests, any questions..."></textarea>
+                    </div>
+                    <button class="btn btn-gold" style="width:100%;cursor:pointer;border:none;"
+                        onclick="handleEnquiry()">Send Enquiry</button>
+                </div>
+            </div>
+            ```
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Bako Ra' Vero</h3>
+                    <div class="footer-brand-sub">Guest House · Harare, Zimbabwe</div>
+                    <p>A premium retreat in the heart of Mount Pleasant. Short stays, long stays, and everything in
+                        between — always with care.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigate</h4>
+                    <ul>
+                        <li><a href="#about-preview">About Us</a></li>
+                        <li><a href="#rooms">Apartments</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Apartments</h4>
+                    <ul>
+                        <li><a href="#rooms">The Grand Suite</a></li>
+                        <li><a href="#rooms">The Retreat</a></li>
+                        <li><a href="#rooms">The Haven</a></li>
+                        <li><a href="#rooms">The Sanctuary</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+263785450410">+263 78 545 0410</a></li>
+                        <li><a href="https://wa.me/263785450410" target="_blank">WhatsApp Us</a></li>
+                        <li><a href="#location">38 Pendennis Rd, Harare</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Bako Ra' Vero Guest House. All rights reserved.</p>
+                <p>Designed with care for <a href="#hero">Bako Ra' Vero</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY BOOK BTN -->
+
+    <div class="sticky-book" id="stickyBook">
+        <a href="#booking">✦ &nbsp;Book Your Stay</a>
+    </div>
+
+    <!-- NOTIFICATION -->
+
+    <div class="notification" id="notification">✓ &nbsp;Redirecting to WhatsApp to complete your booking...</div>
+
+    <script>
+        // NAV SCROLL
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+            document.getElementById('stickyBook').classList.toggle('visible', window.scrollY > 500);
+        });
+
+        // MOBILE MENU
+        function openMobileMenu() { document.getElementById('mobileMenu').classList.add('open'); }
+        function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+        // REVEAL ON SCROLL
+        const revealEls = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+        }, { threshold: 0.1 });
+        revealEls.forEach(el => observer.observe(el));
+
+        // SET MIN DATE
+        const today = new Date().toISOString().split('T')[0];
+        const checkIn = document.getElementById('checkIn');
+        const checkOut = document.getElementById('checkOut');
+        if (checkIn) { checkIn.min = today; checkIn.value = today; }
+        if (checkOut) {
+            const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+            checkOut.min = tomorrow.toISOString().split('T')[0];
+            checkOut.value = tomorrow.toISOString().split('T')[0];
+        }
+        if (checkIn) {
+            checkIn.addEventListener('change', () => {
+                const next = new Date(checkIn.value); next.setDate(next.getDate() + 1);
+                checkOut.min = next.toISOString().split('T')[0];
+                if (checkOut.value <= checkIn.value) checkOut.value = next.toISOString().split('T')[0];
+            });
+        }
+
+        // BOOKING HANDLER
+        function handleBooking() {
+            const room = document.getElementById('bookingRoom').value;
+            const ci = document.getElementById('checkIn').value;
+            const co = document.getElementById('checkOut').value;
+            const guests = document.getElementById('guestCount').value;
+            if (!room) { alert('Please select an apartment to continue.'); return; }
+            const roomNames = {
+                grand: 'The Grand Suite (3 Bedroom)',
+                retreat: 'The Retreat (1 Bedroom A)',
+                haven: 'The Haven (1 Bedroom B)',
+                sanctuary: 'The Sanctuary (2 Bedroom)'
+            };
+            const msg = encodeURIComponent(
+                `Hello! I'd like to book at Bako Ra' Vero Guest House.\n\n` +
+                `Apartment: ${roomNames[room]}\nCheck-in: ${ci}\nCheck-out: ${co}\nGuests: ${guests}\n\n` +
+                `Could you please confirm availability and pricing? Thank you.`
+            );
+            showNotification();
+            setTimeout(() => window.open(`https://wa.me/263785450410?text=${msg}`, '_blank'), 900);
+        }
+
+        function handleEnquiry() {
+            showNotification();
+            setTimeout(() => window.open('https://wa.me/263785450410?text=Hello%21%20I%20sent%20an%20enquiry%20from%20your%20website%20and%20would%20love%20to%20discuss%20a%20stay%20at%20Bako%20Ra%27%20Vero.', '_blank'), 900);
+        }
+
+        function showNotification() {
+            const n = document.getElementById('notification');
+            n.classList.add('show');
+            setTimeout(() => n.classList.remove('show'), 3500);
+        }
+
+        // SMOOTH SCROLL FOR NAV
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
