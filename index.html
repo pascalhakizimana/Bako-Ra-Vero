@@ -317,7 +317,7 @@
             inset: 0;
             background:
                 linear-gradient(160deg, rgba(26, 46, 31, 0.85) 0%, rgba(26, 46, 31, 0.65) 55%, rgba(26, 46, 31, 0.85) 100%),
-                url('ckichen.webp') center/cover no-repeat;
+                url('room of 3 salon.jpg') center/cover no-repeat;
         }
 
         .hero-bg::after {
@@ -1601,6 +1601,162 @@
             text-decoration: none;
         }
 
+        /* ─── GALLERY ─────────────────────────────────── */
+        #gallery {
+            padding: 8rem 0;
+            background: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item::after {
+            content: '⤢';
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 46, 31, 0.4);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* ─── LIGHTBOX ────────────────────────────────── */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2.5rem;
+            background: none;
+            border: none;
+            color: var(--cream);
+            font-size: 2.5rem;
+            font-family: ‘Jost’, sans-serif;
+            cursor: pointer;
+            z-index: 3010;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--gold);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--cream);
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 3010;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.25);
+            color: var(--gold);
+        }
+
+        .lightbox-prev {
+            left: 2rem;
+        }
+
+        .lightbox-next {
+            right: 2rem;
+        }
+
+        .lightbox-scroll {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .lightbox-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .lightbox-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .lightbox-scroll::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        .lightbox-img-wrapper {
+            flex: 0 0 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: center;
+            padding: 2rem;
+        }
+
+        .lightbox-img-wrapper img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: var(--radius);
+        }
+
         /* ─── RESPONSIVE ──────────────────────────────── */
         @media (max-width: 1024px) {
             .rooms-grid {
@@ -1622,6 +1778,10 @@
 
             .footer-grid {
                 grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
@@ -1693,10 +1853,38 @@
             #about-preview,
             #rooms,
             #experience,
+            #gallery,
             #reviews,
             #location,
             #contact {
                 padding: 5rem 0;
+            }
+
+            .gallery-grid {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 1rem;
+                scroll-behavior: smooth;
+            }
+
+            .gallery-grid::-webkit-scrollbar {
+                height: 4px;
+            }
+
+            .gallery-grid::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.05);
+            }
+
+            .gallery-grid::-webkit-scrollbar-thumb {
+                background: var(--gold);
+                border-radius: 10px;
+            }
+
+            .gallery-grid .gallery-item {
+                flex: 0 0 85%;
+                scroll-snap-align: center;
             }
 
             #booking {
@@ -1709,6 +1897,10 @@
 
             .contact-form {
                 padding: 2rem 1.25rem;
+            }
+
+            .room-body {
+                padding: 1.5rem 1.25rem;
             }
         }
 
@@ -1784,7 +1976,7 @@
                 </div>
                 <h1 class="hero-h1">Where Stillness<br>Becomes <em>Luxury.</em></h1>
                 <p class="hero-sub">
-                    Bako Ra' Vero is a curated retreat in the heart of Harare's most serene neighbourhood — offering
+                    Bako Ra' Vero is a curated retreat in the heart of Harare's most serene neighbourhood - offering
                     fully furnished apartments where every detail speaks of comfort, privacy, and care.
                 </p>
                 <div class="hero-btns">
@@ -1870,13 +2062,13 @@
                     <span class="gold-line left"></span>
                     <h2 class="reveal">A Home That <em>Honours</em><br>Your Presence.</h2>
                     <p class="reveal reveal-delay-1">
-                        Bako Ra' Vero — meaning "your own place" — was created for travellers who expect more than just
+                        Bako Ra' Vero — meaning "your own place" - was created for travellers who expect more than just
                         a room. We believe that where you sleep shapes how you feel, and so we've built every apartment
                         to reflect genuine care for those who stay with us.
                     </p>
                     <p class="reveal reveal-delay-2">
                         Nestled on Pendennis Road in the verdant Mount Pleasant suburb, our guest house occupies one of
-                        Harare's most peaceful corners — close enough to the city's rhythm, yet beautifully removed from
+                        Harare's most peaceful corners - close enough to the city's rhythm, yet beautifully removed from
                         its noise.
                     </p>
                     <div class="about-features reveal reveal-delay-3">
@@ -1903,25 +2095,23 @@
                 <span class="tag">Accommodations</span>
                 <span class="gold-line"></span>
                 <h2>Our <em>Apartments</em></h2>
-                <p>Four distinct spaces, each designed to make you feel genuinely at home — whatever your journey
+                <p>Four distinct spaces, each designed to make you feel genuinely at home - whatever your journey
                     brings.</p>
             </div>
 
-            ```
             <div class="rooms-grid">
 
                 <!-- 3-BED FEATURED -->
                 <div class="room-card featured reveal">
                     <div class="room-img">
-                        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=900&q=80"
-                            alt="Three Bedroom Family Apartment" />
+                        <img src="room of 3 salon.jpg" alt="Three Bedroom Family Apartment" />
                         <span class="room-label">Most Spacious</span>
                     </div>
                     <div class="room-body">
                         <span class="tag">Families &amp; Groups</span>
                         <h3>The Grand Suite<br>Three-Bedroom Apartment</h3>
                         <p>
-                            Our signature apartment is a sanctuary of space — three generous bedrooms, a fully appointed
+                            Our signature apartment is a sanctuary of space - three generous bedrooms, a fully appointed
                             kitchen, and a warm living room that invites everyone to gather. Ideal for families,
                             extended stays, or small groups who refuse to compromise on comfort. Every room is furnished
                             with care, every corner designed for ease.
@@ -1949,15 +2139,14 @@
                 <!-- 1-BED A -->
                 <div class="room-card reveal reveal-delay-1">
                     <div class="room-img">
-                        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=700&q=80"
-                            alt="One Bedroom Apartment for Couples" />
+                        <img src="room1.webp" alt="One Bedroom Apartment for Couples" />
                         <span class="room-label">Most Romantic</span>
                     </div>
                     <div class="room-body">
                         <span class="tag">Couples &amp; Solo Guests</span>
                         <h3>The Retreat<br>One-Bedroom Suite</h3>
                         <p>
-                            Intimate, warm, and impeccably appointed. This one-bedroom suite wraps you in quiet luxury —
+                            Intimate, warm, and impeccably appointed. This one-bedroom suite wraps you in quiet luxury -
                             a private bedroom, a well-equipped kitchen, and a restful lounge where the day unwinds
                             gently. Perfect for couples seeking togetherness without distraction, or solo travellers who
                             appreciate a space truly their own.
@@ -1983,15 +2172,14 @@
                 <!-- 1-BED B -->
                 <div class="room-card reveal reveal-delay-2">
                     <div class="room-img">
-                        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=700&q=80"
-                            alt="Second One Bedroom Apartment" />
+                        <img src="room with chair.webp" alt="Second One Bedroom Apartment" />
                         <span class="room-label">Light &amp; Airy</span>
                     </div>
                     <div class="room-body">
                         <span class="tag">Couples &amp; Solo Guests</span>
                         <h3>The Haven<br>One-Bedroom Suite</h3>
                         <p>
-                            Our second one-bedroom suite carries the same warmth and attention to detail — with a
+                            Our second one-bedroom suite carries the same warmth and attention to detail - with a
                             slightly different character that some guests prefer. Light-filled and serene, it's a
                             calming cocoon for those who travel for rest as much as adventure. Two guests have never had
                             so much space to simply breathe.
@@ -2015,46 +2203,42 @@
                 </div>
 
                 <!-- 2-BED -->
-                <div class="room-card reveal reveal-delay-1" style="grid-column: span 2;">
-                    <div style="display:grid;grid-template-columns:50% 50%;">
-                        <div class="room-img" style="height:100%;min-height:280px;">
-                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80"
-                                alt="Two Bedroom Apartment for Small Families" />
-                            <span class="room-label">Best Value</span>
+                <div class="room-card featured reveal reveal-delay-1">
+                    <div class="room-img" style="height:100%;min-height:280px;">
+                        <img src="room2.webp" alt="Two Bedroom Apartment for Small Families" />
+                        <span class="room-label">Best Value</span>
+                    </div>
+                    <div class="room-body">
+                        <span class="tag">Small Families &amp; Friends</span>
+                        <h3>The Sanctuary<br>Two-Bedroom Apartment</h3>
+                        <p>
+                            The two-bedroom apartment strikes the perfect balance - generous without being
+                            overwhelming, private without being remote. Two comfortable bedrooms, a fully equipped
+                            kitchen, and a living space that feels like a natural gathering place. Ideal for small
+                            families, visiting friends, or business colleagues who value both privacy and shared
+                            comfort.
+                        </p>
+                        <div class="room-amenities">
+                            <span class="amenity-pill">2 Bedrooms</span>
+                            <span class="amenity-pill">Full Kitchen</span>
+                            <span class="amenity-pill">Living Room</span>
+                            <span class="amenity-pill">Wi-Fi</span>
+                            <span class="amenity-pill">Smart TV</span>
+                            <span class="amenity-pill">Parking</span>
+                            <span class="amenity-pill">A/C</span>
+                            <span class="amenity-pill">Linen Included</span>
                         </div>
-                        <div class="room-body">
-                            <span class="tag">Small Families &amp; Friends</span>
-                            <h3>The Sanctuary<br>Two-Bedroom Apartment</h3>
-                            <p>
-                                The two-bedroom apartment strikes the perfect balance — generous without being
-                                overwhelming, private without being remote. Two comfortable bedrooms, a fully equipped
-                                kitchen, and a living space that feels like a natural gathering place. Ideal for small
-                                families, visiting friends, or business colleagues who value both privacy and shared
-                                comfort.
-                            </p>
-                            <div class="room-amenities">
-                                <span class="amenity-pill">2 Bedrooms</span>
-                                <span class="amenity-pill">Full Kitchen</span>
-                                <span class="amenity-pill">Living Room</span>
-                                <span class="amenity-pill">Wi-Fi</span>
-                                <span class="amenity-pill">Smart TV</span>
-                                <span class="amenity-pill">Parking</span>
-                                <span class="amenity-pill">A/C</span>
-                                <span class="amenity-pill">Linen Included</span>
+                        <div class="room-footer">
+                            <div class="room-guests">
+                                <strong>Up to 4 Guests</strong>
+                                Small Families · Friends · Colleagues
                             </div>
-                            <div class="room-footer">
-                                <div class="room-guests">
-                                    <strong>Up to 4 Guests</strong>
-                                    Small Families · Friends · Colleagues
-                                </div>
-                                <a href="#booking" class="btn btn-forest">Book This Room</a>
-                            </div>
+                            <a href="#booking" class="btn btn-forest">Book This Room</a>
                         </div>
                     </div>
                 </div>
 
             </div>
-            ```
 
         </div>
     </section>
@@ -2070,7 +2254,6 @@
                 <p>Select your apartment, choose your dates, and begin your stay at Bako Ra' Vero.</p>
             </div>
 
-            ```
             <div class="booking-card reveal reveal-delay-1">
                 <div class="booking-grid">
                     <div class="booking-field">
@@ -2137,7 +2320,7 @@
                         space made ready with intention, and days that unfold entirely on your terms.
                     </p>
                     <p class="reveal reveal-delay-2">
-                        We understand that every guest is different — so whether you're here for two nights or two
+                        We understand that every guest is different - so whether you're here for two nights or two
                         months, the experience is calibrated to feel exactly right.
                     </p>
                     <ul class="experience-list">
@@ -2145,7 +2328,7 @@
                             <div class="exp-icon">🏡</div>
                             <div class="exp-text">
                                 <strong>Home-Like Comfort</strong>
-                                <span>Fully furnished kitchens, lounges, and bedrooms — ready the moment you walk
+                                <span>Fully furnished kitchens, lounges, and bedrooms - ready the moment you walk
                                     in.</span>
                             </div>
                         </li>
@@ -2153,7 +2336,7 @@
                             <div class="exp-icon">🔇</div>
                             <div class="exp-text">
                                 <strong>Unmatched Quiet</strong>
-                                <span>Set in one of Harare's most tranquil streets — your peace is protected.</span>
+                                <span>Set in one of Harare's most tranquil streets - your peace is protected.</span>
                             </div>
                         </li>
                         <li class="reveal reveal-delay-3">
@@ -2175,17 +2358,69 @@
                 </div>
                 <div class="experience-visual reveal reveal-delay-2">
                     <div class="exp-img">
-                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80"
-                            alt="Elegant Living Room" />
+                        <img src="710624512.jpg" alt="Elegant Living Room" />
                     </div>
                     <div class="exp-img">
-                        <img src="https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=500&q=80"
-                            alt="Modern Kitchen" />
+                        <img src="kitchen 1.jpeg" alt="Modern Kitchen" />
                     </div>
                     <div class="exp-img">
-                        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=900&q=80"
-                            alt="Comfortable Bedroom" />
+                        <img src="room.jpeg" alt="Comfortable Bedroom" />
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">The Spaces</span>
+                <span class="gold-line"></span>
+                <h2>Our <em>Gallery</em></h2>
+                <p>Click on any image to explore and swipe horizontally.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox(0)">
+                    <img src="2023-09-20 (5).webp" alt="Gallery Image 1" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox(1)">
+                    <img src="2023-09-20.webp" alt="Gallery Image 2" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox(2)">
+                    <img src="2023-09-27 (1).webp" alt="Gallery Image 3" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox(3)">
+                    <img src="710624512.jpg" alt="Gallery Image 4" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox(4)">
+                    <img src="ckichen.webp" alt="Gallery Image 5" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox(5)">
+                    <img src="kitchen 1.jpeg" alt="Gallery Image 6" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox(6)">
+                    <img src="room of 3 salon.jpg" alt="Gallery Image 7" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox(7)">
+                    <img src="room with chair.webp" alt="Gallery Image 8" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox(8)">
+                    <img src="room.jpeg" alt="Gallery Image 9" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox(9)">
+                    <img src="room1.webp" alt="Gallery Image 10" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox(10)">
+                    <img src="room2.webp" alt="Gallery Image 11" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox(11)">
+                    <img src="salon.webp" alt="Gallery Image 12" />
+                </div>
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox(12)">
+                    <img src="salon1.jpg" alt="Gallery Image 13" />
                 </div>
             </div>
         </div>
@@ -2213,7 +2448,7 @@
             <div class="reviews-grid">
                 <div class="review-card reveal">
                     <div class="review-quote">"</div>
-                    <p class="review-text">We stayed for ten days as a family and it felt like we never left home —
+                    <p class="review-text">We stayed for ten days as a family and it felt like we never left home -
                         except everything was cleaner and quieter. The kitchen was well-stocked, the beds were genuinely
                         comfortable, and the neighbourhood made the children feel safe to play. We will absolutely
                         return.</p>
@@ -2230,7 +2465,7 @@
                 <div class="review-card reveal reveal-delay-1">
                     <div class="review-quote">"</div>
                     <p class="review-text">I travel to Harare for work regularly and I've finally found a place I want
-                        to keep coming back to. The one-bedroom suite has everything I need — fast Wi-Fi, a proper
+                        to keep coming back to. The one-bedroom suite has everything I need - fast Wi-Fi, a proper
                         workspace, and a bed that actually helps me sleep. The location is perfect: close enough to the
                         city, far enough from the chaos.</p>
                     <div class="review-author">
@@ -2274,13 +2509,13 @@
                     <span class="gold-line left"></span>
                     <h2 class="reveal">A Serene Address<br>in <em>Mount Pleasant</em></h2>
                     <p class="reveal reveal-delay-1">
-                        Mount Pleasant is Harare's most coveted residential neighbourhood — known for its wide,
+                        Mount Pleasant is Harare's most coveted residential neighbourhood - known for its wide,
                         tree-lined streets, green surroundings, and a tranquility rarely found in a capital city. Bako
                         Ra' Vero sits at its quiet heart.
                     </p>
                     <p class="reveal reveal-delay-2">
                         You are minutes from the University of Zimbabwe, the Avenues shopping precinct, and key business
-                        districts — yet the moment you return to Pendennis Road, the city feels wonderfully far away.
+                        districts - yet the moment you return to Pendennis Road, the city feels wonderfully far away.
                     </p>
 
                     ```
@@ -2295,19 +2530,19 @@
 
                     <div class="nearby-list reveal reveal-delay-3">
                         <div class="nearby-item">
-                            <div class="nearby-dot"></div> University of Zimbabwe — 5 min drive
+                            <div class="nearby-dot"></div> University of Zimbabwe - 5 min drive
                         </div>
                         <div class="nearby-item">
-                            <div class="nearby-dot"></div> Borrowdale Village — 8 min drive
+                            <div class="nearby-dot"></div> Borrowdale Village - 8 min drive
                         </div>
                         <div class="nearby-item">
-                            <div class="nearby-dot"></div> Avenues Clinic — 10 min drive
+                            <div class="nearby-dot"></div> Avenues Clinic - 10 min drive
                         </div>
                         <div class="nearby-item">
-                            <div class="nearby-dot"></div> Harare CBD — 12 min drive
+                            <div class="nearby-dot"></div> Harare CBD - 12 min drive
                         </div>
                         <div class="nearby-item">
-                            <div class="nearby-dot"></div> Robert Gabriel Mugabe Int'l Airport — 35 min
+                            <div class="nearby-dot"></div> Robert Gabriel Mugabe Int'l Airport - 35 min
                         </div>
                     </div>
                 </div>
@@ -2335,7 +2570,7 @@
                     <span class="gold-line left" style="background:var(--gold-pale);opacity:0.5;"></span>
                     <h2 class="reveal">We're <em>Here</em><br>For You.</h2>
                     <p class="reveal reveal-delay-1">
-                        Whether you'd like to make a reservation, ask about availability, or simply learn more — our
+                        Whether you'd like to make a reservation, ask about availability, or simply learn more - our
                         doors (and WhatsApp) are always open. We respond quickly, warmly, and without formality.
                     </p>
 
@@ -2474,7 +2709,55 @@
 
     <div class="notification" id="notification">✓ &nbsp;Redirecting to WhatsApp to complete your booking...</div>
 
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <button class="lightbox-nav lightbox-prev" onclick="scrollLightbox(-1)">❮</button>
+        <button class="lightbox-nav lightbox-next" onclick="scrollLightbox(1)">❯</button>
+        <div class="lightbox-scroll" id="lightboxScroll">
+            <div class="lightbox-img-wrapper"><img src="2023-09-20 (5).webp" /></div>
+            <div class="lightbox-img-wrapper"><img src="2023-09-20.webp" /></div>
+            <div class="lightbox-img-wrapper"><img src="2023-09-27 (1).webp" /></div>
+            <div class="lightbox-img-wrapper"><img src="710624512.jpg" /></div>
+            <div class="lightbox-img-wrapper"><img src="ckichen.webp" /></div>
+            <div class="lightbox-img-wrapper"><img src="kitchen 1.jpeg" /></div>
+            <div class="lightbox-img-wrapper"><img src="room of 3 salon.jpg" /></div>
+            <div class="lightbox-img-wrapper"><img src="room with chair.webp" /></div>
+            <div class="lightbox-img-wrapper"><img src="room.jpeg" /></div>
+            <div class="lightbox-img-wrapper"><img src="room1.webp" /></div>
+            <div class="lightbox-img-wrapper"><img src="room2.webp" /></div>
+            <div class="lightbox-img-wrapper"><img src="salon.webp" /></div>
+            <div class="lightbox-img-wrapper"><img src="salon1.jpg" /></div>
+        </div>
+    </div>
+
     <script>
+        // LIGHTBOX
+        function openLightbox(index) {
+            const lb = document.getElementById('lightbox');
+            lb.classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            setTimeout(() => {
+                const scrollContainer = document.getElementById('lightboxScroll');
+                const wrappers = scrollContainer.querySelectorAll('.lightbox-img-wrapper');
+                if (wrappers[index]) {
+                    scrollContainer.scrollLeft = wrappers[index].offsetLeft;
+                }
+            }, 10);
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function scrollLightbox(direction) {
+            const scrollContainer = document.getElementById('lightboxScroll');
+            const wrapperWidth = scrollContainer.clientWidth;
+            scrollContainer.scrollBy({ left: direction * wrapperWidth, behavior: 'smooth' });
+        }
+
         // NAV SCROLL
         const nav = document.getElementById('mainNav');
         window.addEventListener('scroll', () => {
